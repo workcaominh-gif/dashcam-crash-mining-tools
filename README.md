@@ -4,7 +4,9 @@ Tools for building a Vietnamese crash and near-miss clip set from public dashcam
 
 ## Demo
 
-There is no footage to show. The schema example in `docs/label_schema.md` and the counts in `docs/dataset_stats.md` are the demo. A contact sheet is a 12-tile image of one segment that a labeller reads left to right; those sheets contain third-party footage and are not published.
+![Terminal session: segment, select, label, cut clips and split](media/demo.gif)
+
+**Video:** [media/demo.mp4](media/demo.mp4) (36 s, 960x540). A recorded terminal session of the real tools on synthetic videos; the text is the actual output of the commands, rendered by `scripts/make_terminal_demo.py`. Two generated 42 s videos (three different test patterns of 14 s, so ffmpeg finds two scene cuts in each) stand in for downloaded compilations. The session runs `segment.py` (scene cuts), `select_segments.py`, `sheets.py` (contact sheets), `addlabels.py` with six invented labels, then `vn_dataset.py`: a dry run with counts, the real cut of five clips (crash, near-miss and normal, windows around the labelled impact), and the resulting folders, `metadata.csv` and train/val/test split (grouped by source video). The labels and the counts are synthetic and say nothing about Vietnamese footage. No dashcam footage is shown; the real compilations are third-party videos and are not published.
 
 ## Results
 
@@ -55,18 +57,29 @@ Event clips run from 8 s before the impact to 2 s after it and never leave the s
 
 ## How to run
 
+Tested on macOS with Python 3.11 and ffmpeg 8.x (`ffmpeg` and `ffprobe` on the PATH). Only `numpy`, `opencv-python-headless` (not used by the tools shown) and `pytest` are needed; no GPU, no network.
+
 ```bash
-pip install -r requirements.txt            # ffmpeg and ffprobe must be on PATH
+git clone https://github.com/workcaominh-gif/dashcam-crash-mining-tools.git
+cd dashcam-crash-mining-tools
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
 scripts/run_tests.sh                       # 12 tests: windows, folds, flags (no video needed)
-export CRASHMINE_ROOT=/path/to/workdir     # raw videos in vn-web/raw, labels in vn-web/labels_pass*.jsonl
+python3 scripts/make_terminal_demo.py      # about 10 s; generates synthetic videos, runs every tool below, rewrites media/demo.mp4 and media/demo.gif
+```
+
+To run the tools yourself on your own videos (the demo script does exactly this on synthetic ones, in a temp folder):
+
+```bash
+export CRASHMINE_ROOT=/path/to/workdir     # raw videos in $CRASHMINE_ROOT/vn-web/raw/<id>.mp4; also create vn-web/work/
 python3 crashmine/segment.py               # scene cuts -> segments.jsonl
 python3 crashmine/select_segments.py --per-video 9
-python3 crashmine/sheets.py --segments selection.jsonl
-python3 crashmine/addlabels.py < lines.txt # type hand labels (format in its docstring)
+python3 crashmine/sheets.py --segments $CRASHMINE_ROOT/vn-web/selection.jsonl
+python3 crashmine/addlabels.py < lines.txt # hand labels (format in its docstring)
 python3 crashmine/vn_dataset.py --dry-run  # counts only; without --dry-run it cuts clips and writes manifest, folds, split
 ```
 
-Source videos are not provided and no downloader is included. `CRASHMINE_DRIVES` names the long crash-free drives and `VN_OVERRIDES` points to an optional JSON file of hand-corrected impact windows. I changed the paths to environment variables for this release and ran only the unit tests, not the video pipeline (unverified outside the tests).
+Source videos are not provided and no downloader is included. `CRASHMINE_DRIVES` names the long crash-free drives and `VN_OVERRIDES` points to an optional JSON file of hand-corrected impact windows. I changed the paths to environment variables for this release. The commands above were run end to end on synthetic videos only (see the demo); on real downloaded compilations they were not re-run for this release (unverified).
 
 ## Checkpoints
 
