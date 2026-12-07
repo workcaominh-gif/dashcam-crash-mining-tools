@@ -57,7 +57,7 @@ Event clips run from 8 s before the impact to 2 s after it and never leave the s
 
 ## How to run
 
-Tested on macOS with Python 3.11 and ffmpeg 8.x (`ffmpeg` and `ffprobe` on the PATH). Only `numpy`, `opencv-python-headless` (not used by the tools shown) and `pytest` are needed; no GPU, no network.
+Tested on macOS with Python 3.11 and ffmpeg 9.1 (`ffmpeg` and `ffprobe` on the PATH). Only `numpy`, `opencv-python-headless` (not used by the tools shown) and `pytest` are needed; no GPU, no network.
 
 ```bash
 git clone https://github.com/workcaominh-gif/dashcam-crash-mining-tools.git
