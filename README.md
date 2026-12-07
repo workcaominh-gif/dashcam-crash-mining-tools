@@ -4,7 +4,11 @@ Tools for building a Vietnamese crash and near-miss clip set from public dashcam
 
 ## Demo
 
-![Terminal session: segment, select, label, cut clips and split](media/demo.gif)
+<!-- inline-videos -->
+**Demo** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/94fbfe1e-a057-45ac-95cd-4cb101b67db7
+
 
 **Video:** [media/demo.mp4](media/demo.mp4) (36 s, 960x540). A recorded terminal session of the real tools on synthetic videos; the text is the actual output of the commands, rendered by `scripts/make_terminal_demo.py`. Two generated 42 s videos (three different test patterns of 14 s, so ffmpeg finds two scene cuts in each) stand in for downloaded compilations. The session runs `segment.py` (scene cuts), `select_segments.py`, `sheets.py` (contact sheets), `addlabels.py` with six invented labels, then `vn_dataset.py`: a dry run with counts, the real cut of five clips (crash, near-miss and normal, windows around the labelled impact), and the resulting folders, `metadata.csv` and train/val/test split (grouped by source video). The labels and the counts are synthetic and say nothing about Vietnamese footage. No dashcam footage is shown; the real compilations are third-party videos and are not published.
 
